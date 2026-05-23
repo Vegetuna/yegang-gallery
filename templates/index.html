@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}예강갤러리 — 서예가 신희숙{% endblock %}
+
+{% block content %}
+
+<!-- ① Hero -->
+<section class="hero">
+    <div class="hero-inner">
+        <p class="hero-sub">서 예 가</p>
+        <div class="hero-name-wrap">
+            <h1>신희숙</h1>
+        </div>
+        <p class="hero-desc">붓과 먹으로 담아낸 마음의 풍경</p>
+        <div class="hero-links">
+            <a href="/gallery" class="btn-primary">작품 보기</a>
+            <a href="/about" class="btn-secondary">작가 소개</a>
+        </div>
+    </div>
+</section>
+
+<!-- ② 작가 -->
+<section class="home-artist">
+    <div class="home-artist-inner">
+        <div class="home-artist-photo">
+            <img src="{{ url_for('static', filename='images/dorok/20091223_신희숙_개인전_도록_원본파일_53p_증명사진만.jpg') }}" alt="서예가 신희숙">
+        </div>
+        <p class="home-artist-name">신희숙 <span>申熙淑</span></p>
+        <a href="/about" class="home-artist-link">작가 소개 &rarr;</a>
+    </div>
+</section>
+
+<!-- ③ 대표 작품 -->
+<section class="home-works">
+    <div class="home-works-inner">
+        <h2 class="home-works-title">작 품</h2>
+        <div class="home-works-grid">
+            <div class="home-works-item" onclick="location.href='/gallery'">
+                <img src="{{ url_for('static', filename='images/dorok/20091223_신희숙_개인전_도록_원본파일_06p.jpg') }}" alt="서예 작품" loading="lazy">
+                <div class="home-works-overlay"></div>
+            </div>
+            <div class="home-works-item" onclick="location.href='/gallery'">
+                <img src="{{ url_for('static', filename='images/dorok/20091223_신희숙_개인전_도록_원본파일_09p.jpg') }}" alt="서예 작품" loading="lazy">
+                <div class="home-works-overlay"></div>
+            </div>
+            <div class="home-works-item" onclick="location.href='/gallery'">
+                <img src="{{ url_for('static', filename='images/dorok/20091223_신희숙_개인전_도록_원본파일_14p.jpg') }}" alt="서예 작품" loading="lazy">
+                <div class="home-works-overlay"></div>
+            </div>
+        </div>
+        <div class="home-works-foot">
+            <a href="/gallery" class="btn-secondary">작품 전체 보기</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

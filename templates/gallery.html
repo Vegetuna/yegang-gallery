@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}작품 갤러리 — 예강갤러리{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <h2 class="page-title">작품 갤러리</h2>
+
+    <div class="gallery-tabs">
+        <button class="gtab active" data-filter="all">전 체</button>
+        <button class="gtab" data-filter="work">작 품</button>
+        <button class="gtab" data-filter="dorok">도 록</button>
+    </div>
+
+    {% if images %}
+    <div class="gallery-grid">
+        {% for img in images %}
+        <div class="gallery-item" data-cat="{{ img.cat }}" onclick="openLightbox({{ loop.index0 }})">
+            <img src="{{ url_for('static', filename=img.path) }}" alt="서예 작품" loading="lazy">
+            <div class="gallery-overlay"><span class="gallery-zoom">&#8853;</span></div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="gallery-empty">작품 사진을 준비 중입니다.</p>
+    {% endif %}
+</section>
+
+<div id="lightbox" class="lightbox">
+    <button class="lb-close" onclick="closeLightbox()">&#215;</button>
+    <button class="lb-prev" onclick="moveLightbox(-1)">&#8249;</button>
+    <img id="lb-img" src="" alt="서예 작품">
+    <button class="lb-next" onclick="moveLightbox(1)">&#8250;</button>
+    <span class="lb-counter" id="lb-counter"></span>
+</div>
+
+<script>
+// 전체 이미지 목록
+const ALL_IMAGES = [
+    {% for img in images %}
+    { src: "{{ url_for('static', filename=img.path) }}", cat: "{{ img.cat }}" }{% if not loop.last %},{% endif %}
+    {% endfor %}
+];
+
+let visibleImages = ALL_IMAGES.map(i => i.src); // 현재 필터된 목록
+let current = 0;
+
+/* 탭 필터 */
+document.querySelectorAll('.gtab').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('.gtab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            const show = filter === 'all' || item.dataset.cat === filter;
+            item.style.display = show ? '' : 'none';
+        });
+        visibleImages = ALL_IMAGES
+            .filter(i => filter === 'all' || i.cat === filter)
+            .map(i => i.src);
+    });
+});
+
+function updateCounter() {
+    document.getElementById('lb-counter').textContent = (current + 1) + ' / ' + visibleImages.length;
+}
+function openLightbox(idx) {
+    const src = ALL_IMAGES[idx].src;
+    current = visibleImages.indexOf(src);
+    if (current === -1) current = 0;
+    document.getElementById('lb-img').src = visibleImages[current];
+    updateCounter();
+    document.getElementById('lightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+    document.body.style.overflow = '';
+}
+function moveLightbox(dir) {
+    current = (current + dir + visibleImages.length) % visibleImages.length;
+    document.getElementById('lb-img').src = visibleImages[current];
+    updateCounter();
+}
+
+/* 키보드 */
+document.addEventListener('keydown', e => {
+    if (!document.getElementById('lightbox').classList.contains('active')) return;
+    if (e.key === 'Escape')      closeLightbox();
+    if (e.key === 'ArrowLeft')   moveLightbox(-1);
+    if (e.key === 'ArrowRight')  moveLightbox(1);
+});
+
+/* 모바일 스와이프 */
+let tsX = 0;
+const lb = document.getElementById('lightbox');
+lb.addEventListener('touchstart', e => { tsX = e.changedTouches[0].clientX; }, { passive: true });
+lb.addEventListener('touchend', e => {
+    const diff = tsX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40) moveLightbox(diff > 0 ? 1 : -1);
+    else closeLightbox();
+});
+lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
+</script>
+{% endblock %}

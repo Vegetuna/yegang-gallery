@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}작가 소개 — 예강갤러리{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <h2 class="page-title">작가 소개</h2>
+    <div class="about-content">
+        <div class="about-photo">
+            <img src="{{ url_for('static', filename='images/dorok/20091223_신희숙_개인전_도록_원본파일_53p_증명사진만.jpg') }}" alt="서예가 신희숙">
+        </div>
+        <div class="about-text">
+            <h3>신희숙 <span class="about-hanja">申熙淑</span></h3>
+            <p class="about-ho">號 · 예강 <span>藝江</span></p>
+
+            <h4>학력</h4>
+            <ul>
+                <li>한성대학교 예술대학원 회화과 서예 전공</li>
+            </ul>
+
+            <h4>개인전</h4>
+            <ul>
+                <li>제1회 개인전 — 갤러리 라메르, 2009</li>
+            </ul>
+
+            <h4>입상 경력</h4>
+            <ul>
+                <li>서울시서예대전 초대작가</li>
+                <li>대한민국서예대전 입선 3회</li>
+                <li>서예문화대전 입선 및 특선</li>
+                <li>경기도서예대전 입선 및 특선</li>
+                <li>신사임당 이율곡서예대전 입선</li>
+                <li>한국서화명인대전 입선</li>
+                <li>강서구민휘호대회 우수상</li>
+                <li>매일서예대전 특선 및 입선</li>
+            </ul>
+
+            <h4>단체전</h4>
+            <ul>
+                <li>국제난정필회 인천전 — 인천종합문화예술회관</li>
+                <li>한성대학교 동문전</li>
+                <li>한글서예축제전 — 예술의전당, 2009</li>
+                <li>경향미술협회전 — 경향신문사</li>
+            </ul>
+
+            <h4>소속</h4>
+            <ul>
+                <li>한국서예협회 회원</li>
+            </ul>
+        </div>
+    </div>
+</section>
+{% endblock %}

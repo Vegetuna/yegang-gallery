@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}예강갤러리 — 서예가 신희숙{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <a href="/" class="logo">예강갤러리</a>
+            <nav>
+                <a href="/">홈</a>
+                <a href="/about">작가 소개</a>
+                <a href="/gallery">작품 갤러리</a>
+                <a href="/contact">연락처</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>© 2026 예강갤러리 · 서예가 신희숙</p>
+    </footer>
+</body>
+</html>
